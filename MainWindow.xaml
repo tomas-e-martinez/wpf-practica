@@ -18,6 +18,7 @@
             <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
         
         <TextBox 
@@ -34,7 +35,8 @@
 
         <ListBox 
             Grid.Row="2"
-            ItemsSource="{Binding Tasks}" >
+            ItemsSource="{Binding Tasks}"
+            SelectedItem="{Binding SelectedTask}" >
             <ListBox.ItemTemplate>
                 <DataTemplate>
                     <StackPanel Orientation="Horizontal">
@@ -44,6 +46,12 @@
                 </DataTemplate>
             </ListBox.ItemTemplate>
         </ListBox>
-        
+
+        <Button 
+            Grid.Row="3"
+            Content="Eliminar"
+            Command="{Binding RemoveTask}"
+            Width="120" />
+
     </Grid>
 </Window>

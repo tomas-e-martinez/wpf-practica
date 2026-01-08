@@ -28,15 +28,20 @@ namespace wpf_practica.ViewModel
             } 
         }
 
+        public Model.Task SelectedTask { get; set; }
+
         public event PropertyChangedEventHandler? PropertyChanged;
         protected virtual void OnPropertyChanged([CallerMemberName] string? name = null)
             => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
 
         public ICommand AddTask { get; set; }
 
+        public ICommand RemoveTask { get; set; }
+
         public ListTaskViewModel()
         {
             AddTask = new RelayCommand(AddTaskAction);
+            RemoveTask = new RelayCommand(RemoveTaskAction);
         }
 
         private void AddTaskAction()
@@ -57,6 +62,15 @@ namespace wpf_practica.ViewModel
             {
                 MessageBox.Show(ex.Message);
                 throw;
+            }
+        }
+
+        private void RemoveTaskAction()
+        {
+            if (SelectedTask != null)
+            {
+                Tasks.Remove(SelectedTask);
+                SelectedTask = null;
             }
         }
 
