@@ -13,12 +13,28 @@
         <viewmodel:ListTaskViewModel />
     </Window.DataContext>
     
-    <StackPanel Margin="10">
-        <TextBox Text="{Binding NewTask}" Width="300" Margin="0 0 0 5" />
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
         
-        <Button Width="120" Content="Agregar tarea" Command="{Binding AddTask}" />
+        <TextBox 
+            Grid.Row="0"
+            Text="{Binding NewTask}" 
+            Width="300" 
+            Margin="0 0 0 5" />
+        
+        <Button 
+            Grid.Row="1"
+            Width="120" 
+            Content="Agregar tarea" 
+            Command="{Binding AddTask}" />
 
-        <ListBox ItemsSource="{Binding Tasks}" Margin="0, 10, 0, 5" >
+        <ListBox 
+            Grid.Row="2"
+            ItemsSource="{Binding Tasks}" >
             <ListBox.ItemTemplate>
                 <DataTemplate>
                     <StackPanel Orientation="Horizontal">
@@ -29,6 +45,5 @@
             </ListBox.ItemTemplate>
         </ListBox>
         
-        
-    </StackPanel>
+    </Grid>
 </Window>
